@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中國侵擾紀錄 | Maritime Security Dashboard</title>
+    <title>海巡署 中國侵擾紀錄 (海警/民船) | Maritime Security Dashboard</title>
     
     <!-- Load Data -->
     <script src="data.js"></script>
@@ -491,8 +491,8 @@
         <div class="brand">
             <i class="fa-solid fa-radar fa-2x" style="color: var(--neon-cyan);"></i>
             <div>
-                <h1>中國侵擾紀錄</h1>
-                <div class="badge">Intrusion Analysis Dashboard</div>
+                <h1>海巡署 中國侵擾紀錄</h1>
+                <div class="badge">僅限海警船與民船資料 (靜態)</div>
             </div>
         </div>
         <div class="header-meta">
@@ -822,20 +822,47 @@
 <!-- Update Modal -->
 <div id="updateModal" class="modal-overlay">
     <div class="modal-content glass-panel">
-        <div class="modal-icon"><i class="fa-solid fa-rocket"></i></div>
-        <div class="modal-title">SYSTEM UPDATE</div>
-        <div class="modal-text">
-            檢測到已有更新版本。<br>為了獲得最佳體驗與最新數據，請前往新版頁面。
+        <div class="modal-icon"><i class="fa-solid fa-wrench"></i></div>
+        <div class="modal-title">系統升級公告</div>
+        <div class="modal-text" style="text-align: left; font-size: 1rem; margin-bottom: 30px;">
+            <p style="margin-bottom: 15px;"><strong style="color:var(--neon-cyan)">資料侷限性說明：</strong></p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 20px; color: #94a3b8;">
+                <li style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color:#fbbf24; width: 20px;"></i>
+                    <strong>本頁面：</strong> 僅包含 <span style="color: #fff;">海警船與民船</span> 的海巡署靜態紀錄。
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-ship" style="color:var(--neon-pink); width: 20px;"></i>
+                    <strong>暫時新版：</strong> 包含 <span style="color: #fff;">國防部</span> 的共軍機艦即時資料。
+                </li>
+            </ul>
+            <p style="font-size: 0.9rem; color: #64748b; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <i class="fa-solid fa-circle-info"></i> <strong>未來發展：</strong> 本海巡署頁面將升級為<strong>動態版本</strong>，並新增<strong>艦艇方位分析功能</strong>，以完整呈現海域動態。
+            </p>
         </div>
-        <button id="redirectBtn" class="cyber-btn" style="font-size: 1.1rem; padding: 12px 30px;">
-            立即前往 <i class="fa-solid fa-arrow-right"></i>
-        </button>
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="stayBtn" class="cyber-btn" style="border-color: var(--text-muted); color: var(--text-muted);">
+                <i class="fa-regular fa-eye"></i> 瀏覽舊版 (海巡署)
+            </button>
+            <button id="redirectBtn" class="cyber-btn" style="background: rgba(6,182,212,0.1);">
+                前往新版 (國防部) <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
     </div>
 </div>
 
 <script>
     document.getElementById('redirectBtn').addEventListener('click', function() {
         window.location.href = 'https://wasonisgood.github.io/nmd_plaactlist/';
+    });
+
+    document.getElementById('stayBtn').addEventListener('click', function() {
+        const modal = document.getElementById('updateModal');
+        modal.style.opacity = '0';
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 500);
     });
 </script>
 
